@@ -12,7 +12,7 @@
 <meta name="author" content="Craig K. Enders, Brian T. Keller, and J.P. Laurenceau" />
 <meta name="author" content="This document was assembled and checked for accuracy with assistance from Claude and ChatGPT." />
 
-<meta name="date" content="2026-11-17" />
+<meta name="date" content="2026-11-28" />
 
 <title>Supplemental Materials: Analysis Examples</title>
 
@@ -2958,7 +2958,7 @@ Analyses of Longitudinal and Intensive Longitudinal Data</h3>
 Laurenceau</h4>
 <h4 class="author">This document was assembled and checked for accuracy
 with assistance from Claude and ChatGPT.</h4>
-<h4 class="date">November 17, 2026</h4>
+<h4 class="date">November 28, 2026</h4>
 
 </div>
 
@@ -3008,15 +3008,15 @@ interface.</p>
 Windows, and Linux from <a href="https://www.appliedmissingdata.com/blimp">https://www.appliedmissingdata.com/blimp</a>.
 The rblimp package is on CRAN (<code>install.packages(&quot;rblimp&quot;)</code>)
 and requires Blimp to be installed first. Two short documents in the
-repository cover the setup. The <a href="https://craigenders.github.io/mnar-mlm/Blimp-Installation-Guide.html">Blimp
+repository cover the setup. The <a href="https://blimp-stats.github.io/mnar-mlm/Blimp-Installation-Guide.html">Blimp
 Installation Guide</a> walks through installing Blimp, Blimp Studio, and
-rblimp on each platform, and the <a href="https://craigenders.github.io/mnar-mlm/Blimp-Scripting-Quick-Start.html">Blimp
+rblimp on each platform, and the <a href="https://blimp-stats.github.io/mnar-mlm/Blimp-Scripting-Quick-Start.html">Blimp
 Scripting Quick Start</a> introduces the scripting language and the
 correspondence between Blimp commands and <code>rblimp()</code>
 arguments. Readers new to Blimp should skim both before the <a href="#blimp-and-rblimp">Blimp and rblimp</a> section below, which
 explains the specific commands this tutorial uses. This tutorial was
-produced with Blimp 4.1 and rblimp 1.2.9.</p>
-<p><strong>Online Materials.</strong> The GitHub repository at <a href="https://github.com/craigenders/mnar-mlm">https://github.com/craigenders/mnar-mlm</a>
+produced with Blimp 4.1 and rblimp 1.2.10.</p>
+<p><strong>Online Materials.</strong> The GitHub repository at <a href="https://github.com/blimp-stats/mnar-mlm">https://github.com/blimp-stats/mnar-mlm</a>
 includes a PDF of the paper, the four example data sets
 (<code>data/</code>), the R scripts (<code>rblimp/</code>), the Blimp
 scripts (<code>blimp/</code>), and this tutorial and its companion
@@ -3377,10 +3377,10 @@ missing values are coded <code>NA</code>.</p>
 <p><strong>Blimp.</strong> Download the files and save them in the same
 folder as the Blimp scripts:</p>
 <ul>
-<li><a href="https://raw.githubusercontent.com/craigenders/mnar-mlm/main/data/growth-dropout.csv">growth-dropout.csv</a></li>
-<li><a href="https://raw.githubusercontent.com/craigenders/mnar-mlm/main/data/growth-intermittent.csv">growth-intermittent.csv</a></li>
-<li><a href="https://raw.githubusercontent.com/craigenders/mnar-mlm/main/data/intensive-dropout.csv">intensive-dropout.csv</a></li>
-<li><a href="https://raw.githubusercontent.com/craigenders/mnar-mlm/main/data/intensive-intermittent.csv">intensive-intermittent.csv</a></li>
+<li><a href="https://raw.githubusercontent.com/blimp-stats/mnar-mlm/main/data/growth-dropout.csv">growth-dropout.csv</a></li>
+<li><a href="https://raw.githubusercontent.com/blimp-stats/mnar-mlm/main/data/growth-intermittent.csv">growth-intermittent.csv</a></li>
+<li><a href="https://raw.githubusercontent.com/blimp-stats/mnar-mlm/main/data/intensive-dropout.csv">intensive-dropout.csv</a></li>
+<li><a href="https://raw.githubusercontent.com/blimp-stats/mnar-mlm/main/data/intensive-intermittent.csv">intensive-intermittent.csv</a></li>
 </ul>
 <p>The <code>DATA</code> command then names the file, and because the
 file has a header row, no <code>VARIABLES</code> command is needed. The
@@ -3394,7 +3394,7 @@ MISSING: NA;                       # missing value code</code></pre>
 <p><strong>rblimp.</strong> R can read the files directly from the
 repository, so no download is needed. The data frames are passed to the
 <code>data</code> argument of <code>rblimp()</code>.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>github <span class="ot">&lt;-</span> <span class="st">&#39;https://raw.githubusercontent.com/craigenders/mnar-mlm/main/&#39;</span></span>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>github <span class="ot">&lt;-</span> <span class="st">&#39;https://raw.githubusercontent.com/blimp-stats/mnar-mlm/main/&#39;</span></span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>growth_dropout         <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">paste0</span>(github, <span class="st">&#39;data/growth-dropout.csv&#39;</span>))</span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>growth_intermittent    <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">paste0</span>(github, <span class="st">&#39;data/growth-intermittent.csv&#39;</span>))</span>
@@ -11816,7 +11816,7 @@ section reports the values used for the paper.</p>
 paper Figure 2D), which has no cross-lagged effect for the baseline
 indicator. Here Blimp imputes the missing lagged value in each person’s
 first row, which requires a prior distribution for that value. Blimp’s
-default prior was chosen for its performance in simulations. The <a href="https://craigenders.github.io/mnar-mlm/Baseline-Lag-Prior.html">Baseline
+default prior was chosen for its performance in simulations. The <a href="https://blimp-stats.github.io/mnar-mlm/Baseline-Lag-Prior.html">Baseline
 Lag Prior</a> document explains this prior and shows an alternative
 specification that activates the lagged predictor only after
 baseline.</p>

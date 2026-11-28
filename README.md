@@ -9,7 +9,7 @@ Online materials for Enders, Keller, and Laurenceau. Rendered documents are at
 |---|---|
 | [MNAR Tutorial](https://blimp-stats.github.io/mnar-mlm/MNAR-Tutorial.html) | Blimp and rblimp tutorial covering every model in the paper |
 | [IRT Equivalence](https://blimp-stats.github.io/mnar-mlm/IRT-Equivalence.html) | Equivalence of dummy-coded and item response theory missingness models |
-| [Baseline Lag Prior](https://blimp-stats.github.io/mnar-mlm/Baseline-Lag-Prior.html) | Prior distribution for the lagged outcome at baseline, with an alternate specification |
+| [Baseline Lag Prior](https://blimp-stats.github.io/mnar-mlm/Baseline-Lag-Prior.html) | Prior distribution for the lagged outcome at baseline, with three alternative specifications |
 | [Blimp Installation Guide](https://blimp-stats.github.io/mnar-mlm/Blimp-Installation-Guide.html) | Installing Blimp and rblimp |
 | [Blimp Scripting Quick Start](https://blimp-stats.github.io/mnar-mlm/Blimp-Scripting-Quick-Start.html) | Introduction to the Blimp scripting language |
 

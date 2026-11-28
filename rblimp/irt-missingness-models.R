@@ -41,9 +41,6 @@ options(scipen = 999)
 # load packages
 library(rblimp)
 
-# local Blimp build (remove before publishing)
-set_blimp('/applications/blimp/blimp-nightly')
-
 #------------------------------------------------------------------------------#
 # READ DATA ----
 #------------------------------------------------------------------------------#

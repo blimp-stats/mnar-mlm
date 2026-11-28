@@ -3016,7 +3016,7 @@ Each section gives the model’s equation, its algebraic relationship to
 its counterpart, and the Blimp and rblimp scripts. Only the missingness
 model is specified in each analysis, and there is no focal model. Group
 effects are omitted so that each dummy-coded model is fully equivalent
-to its IRT counterpart. The <a href="https://craigenders.github.io/mnar-mlm/MNAR-Tutorial.html">MNAR
+to its IRT counterpart. The <a href="https://blimp-stats.github.io/mnar-mlm/MNAR-Tutorial.html">MNAR
 Tutorial</a> explains the Blimp commands and output in detail.</p>
 </div>
 <div id="data" class="section level1">
@@ -3100,7 +3100,7 @@ only <code>l2id</code>, <code>time</code>, and the missingness indicator
 created from <code>y</code>.</p>
 <div id="accessing-the-data" class="section level2">
 <h2>Accessing the Data</h2>
-<p><strong>Blimp.</strong> Download <a href="https://raw.githubusercontent.com/craigenders/mnar-mlm/main/data/intensive-intermittent.csv">intensive-intermittent.csv</a>
+<p><strong>Blimp.</strong> Download <a href="https://raw.githubusercontent.com/blimp-stats/mnar-mlm/main/data/intensive-intermittent.csv">intensive-intermittent.csv</a>
 and save it in the same folder as the Blimp scripts. The
 <code>DATA</code> command then names the file, and because the file has
 a header row, no <code>VARIABLES</code> command is needed. The Blimp
@@ -3113,7 +3113,7 @@ MISSING: NA;                       # missing value code</code></pre>
 <p><strong>rblimp.</strong> R can read the file directly from the
 repository, so no download is needed. The data frame is passed to the
 <code>data</code> argument of <code>rblimp()</code>.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>github <span class="ot">&lt;-</span> <span class="st">&#39;https://raw.githubusercontent.com/craigenders/mnar-mlm/main/&#39;</span></span>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>github <span class="ot">&lt;-</span> <span class="st">&#39;https://raw.githubusercontent.com/blimp-stats/mnar-mlm/main/&#39;</span></span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>intensive_intermittent <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">paste0</span>(github, <span class="st">&#39;data/intensive-intermittent.csv&#39;</span>))</span></code></pre></div>
 </div>
 </div>
