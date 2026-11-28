@@ -2950,7 +2950,7 @@ change the focal estimates. With many occasions per person, as in
 intensive longitudinal data, the baseline rows are a small share of the
 data and the prior matters less (Keller, 2026).</p>
 </div>
-<div id="blimps-default-prior" class="section level1">
+<div id="default-prior" class="section level1">
 <h1>Blimp’s Default Prior</h1>
 <p>Blimp’s default prior is appropriate for lagged variables that are
 stationary, meaning each person’s scores fluctuate around a stable mean
@@ -2987,7 +2987,7 @@ higher than the person’s average. The default prior therefore centers
 the pre-baseline score well below the value the person’s trajectory
 implies.</p>
 </div>
-<div id="a-sensitivity-analysis" class="section level1">
+<div id="sensitivity" class="section level1">
 <h1>A Sensitivity Analysis</h1>
 <p>One practical strategy treats the baseline lag as a sensitivity
 analysis. The default prior is simple to use and requires no extra
@@ -3045,7 +3045,7 @@ compared.</p>
 <p>The examples below show Blimp scripts only. The rblimp scripts are
 parallel, with each command passed as an argument of the same name to
 the <code>rblimp()</code> function.</p>
-<div id="default-prior" class="section level2">
+<div id="default" class="section level2">
 <h2>Default Prior</h2>
 <p>The default prior suits outcomes that fluctuate around a stable mean
 with no systematic trend. Because it requires no extra syntax, it is
@@ -3084,7 +3084,7 @@ SEED: 90291;                                             # random number seed
 BURN: 25000;                                             # warm-up iterations
 ITER: 25000;                                             # analysis iterations</code></pre>
 </div>
-<div id="option-1-remove-the-lag" class="section level2">
+<div id="option1" class="section level2">
 <h2>Option 1: Remove the Lag</h2>
 <p>Removing the baseline lag reproduces the classic SEM, where the
 baseline indicator has no lagged predictor. It is a useful reference
@@ -3100,7 +3100,7 @@ becomes</p>
 <p>Everything else in the script is identical to the default
 specification.</p>
 </div>
-<div id="option-2-project-the-trajectory" class="section level2">
+<div id="option2" class="section level2">
 <h2>Option 2: Project the Trajectory</h2>
 <p>In some designs, change is already underway when data collection
 begins. For example, a developmental study may observe a process that
@@ -3163,7 +3163,7 @@ SEED: 90291;                                             # random number seed
 BURN: 25000;                                             # warm-up iterations
 ITER: 25000;                                             # analysis iterations</code></pre>
 </div>
-<div id="option-3-steady-state" class="section level2">
+<div id="option3" class="section level2">
 <h2>Option 3: Steady State</h2>
 <p>In some designs, change begins at baseline. For example, in an
 intervention study, participants’ scores may be stable until treatment

@@ -3098,7 +3098,7 @@ indicators, the grouping variable, random effects, and observed and
 unobserved outcome scores predicted nonresponse. The analyses below use
 only <code>l2id</code>, <code>time</code>, and the missingness indicator
 created from <code>y</code>.</p>
-<div id="accessing-the-data" class="section level2">
+<div id="accessing-data" class="section level2">
 <h2>Accessing the Data</h2>
 <p><strong>Blimp.</strong> Download <a href="https://raw.githubusercontent.com/blimp-stats/mnar-mlm/main/data/intensive-intermittent.csv">intensive-intermittent.csv</a>
 and save it in the same folder as the Blimp scripts. The
@@ -3117,7 +3117,7 @@ repository, so no download is needed. The data frame is passed to the
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>intensive_intermittent <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">paste0</span>(github, <span class="st">&#39;data/intensive-intermittent.csv&#39;</span>))</span></code></pre></div>
 </div>
 </div>
-<div id="dummy-coded-model-1pl" class="section level1">
+<div id="dummy-1pl" class="section level1">
 <h1>Dummy-Coded Model (1PL)</h1>
 <p><strong>Random Intercept Missingness Model With Dummy-Coded Time
 (Model A)</strong></p>
@@ -3234,7 +3234,7 @@ to the <code>rblimp()</code> function.</p>
 <span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a></span>
 <span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a><span class="fu">output</span>(model_dummy_1pl)</span></code></pre></div>
 </div>
-<div id="one-parameter-irt-model" class="section level1">
+<div id="irt-1pl" class="section level1">
 <h1>One-Parameter IRT Model</h1>
 <p><strong>1PL IRT Missingness Model (Model B)</strong></p>
 <p>The one-parameter (1PL) IRT missingness model of Cursio et al. (2019)
@@ -3252,7 +3252,7 @@ for missing data. This model features occasion-specific difficulty
 parameters (intercepts) and a common discrimination parameter (loading).
 The thresholds <span class="math inline">\tau_t</span> are fixed at 0 to
 identify the probit model.</p>
-<div id="algebraic-equivalence" class="section level2">
+<div id="equivalence-1pl" class="section level2">
 <h2>Algebraic Equivalence</h2>
 <p>Apart from scaling and identification constraints, the dummy-coded
 model is fully equivalent to the one-parameter IRT model. There are
@@ -3401,7 +3401,7 @@ to the <code>rblimp()</code> function.</p>
 <span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="fu">output</span>(model_irt_1pl)</span></code></pre></div>
 </div>
 </div>
-<div id="dummy-coded-model-2pl" class="section level1">
+<div id="dummy-2pl" class="section level1">
 <h1>Dummy-Coded Model (2PL)</h1>
 <p><strong>Random Intercept Missingness Model With Cross-Level
 Interactions (Model C)</strong></p>
@@ -3524,7 +3524,7 @@ to the <code>rblimp()</code> function.</p>
 <span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a></span>
 <span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a><span class="fu">output</span>(model_dummy_2pl)</span></code></pre></div>
 </div>
-<div id="two-parameter-irt-model" class="section level1">
+<div id="irt-2pl" class="section level1">
 <h1>Two-Parameter IRT Model</h1>
 <p><strong>2PL IRT Missingness Model (Model D)</strong></p>
 <p>The two-parameter (2PL) IRT model of Cursio et al. (2019) adds
@@ -3537,7 +3537,7 @@ N(0, 1) \qquad \tau_t = 0</span></p>
 <p>Each occasion now has its own discrimination parameter <span class="math inline">\lambda_t</span>, so a person’s missingness
 propensity can have a stronger effect at some occasions than at others.
 The 1PL model is the special case where all 20 loadings are equal.</p>
-<div id="algebraic-equivalence-1" class="section level2">
+<div id="equivalence-2pl" class="section level2">
 <h2>Algebraic Equivalence</h2>
 <p>Apart from scaling and identification constraints, the dummy-coded
 model with cross-level interactions is fully equivalent to the

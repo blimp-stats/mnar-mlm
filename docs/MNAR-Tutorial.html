@@ -3188,7 +3188,7 @@ latent person mean of a level-1 predictor.</li>
 </ul>
 <hr />
 </div>
-<div id="install-and-load-packages" class="section level2">
+<div id="packages" class="section level2">
 <h2>Install and Load Packages</h2>
 <p>The analyses use the rblimp and ggplot2 packages. Blimp must be
 installed before rblimp, because rblimp calls the Blimp executable. The
@@ -3258,7 +3258,7 @@ occasion-specific rates.</li>
 <hr />
 </div>
 </div>
-<div id="illustrative-data" class="section level1">
+<div id="data" class="section level1">
 <h1>Illustrative Data</h1>
 <p>The paper uses simulated data because no single real data set
 includes the full range of features that influence the specification of
@@ -3369,7 +3369,7 @@ indicators, the grouping variable, random effects, and observed and
 unobserved outcome scores predicted nonresponse. The data-generation
 scripts are in the repository.</p>
 <hr />
-<div id="accessing-the-data" class="section level2">
+<div id="accessing-data" class="section level2">
 <h2>Accessing the Data</h2>
 <p>The four data sets are in the <code>data/</code> folder of the GitHub
 repository. Each file has a header row with the variable names, and
@@ -3403,7 +3403,7 @@ repository, so no download is needed. The data frames are passed to the
 <hr />
 </div>
 </div>
-<div id="reading-the-output" class="section level1">
+<div id="reading-output" class="section level1">
 <h1>Reading the Output</h1>
 <p>The table below describes each section of the <code>rblimp</code>
 output in the order it appears. Detailed descriptions of the potential
@@ -3465,7 +3465,7 @@ difference)</td>
 </tr>
 </tbody>
 </table>
-<div id="psr-convergence-diagnostic" class="section level2">
+<div id="psr" class="section level2">
 <h2>PSR Convergence Diagnostic</h2>
 <p>The potential scale reduction factor (PSR) convergence diagnostic
 appears near the top of the output. The PSR assesses whether the MCMC
@@ -3507,7 +3507,7 @@ iterations (specified using the <code>burn</code> argument).</p>
                          11876 to 23750          1.004            16
                          12501 to 25000          1.004             1</code></pre>
 </div>
-<div id="parameter-summary-table" class="section level2">
+<div id="summary-table" class="section level2">
 <h2>Parameter Summary Table</h2>
 <p>Each outcome variable (i.e., a variable to the left of a
 <code>~</code>) has its own summary table containing raw and
@@ -3543,7 +3543,7 @@ Proportion Variance Explained
 
 -----------------------------------------------------------------------------------------------------</code></pre>
 </div>
-<div id="n_eff-diagnostic" class="section level2">
+<div id="neff" class="section level2">
 <h2>N_Eff Diagnostic</h2>
 <p>The rightmost column in the parameter summary tables labeled N_Eff is
 the effective sample size (ESS) diagnostic. The ESS provides a gauge of
@@ -3557,7 +3557,7 @@ needed.</p>
 <hr />
 </div>
 </div>
-<div id="missing-data-patterns" class="section level1">
+<div id="patterns" class="section level1">
 <h1>Missing Data Patterns</h1>
 <p>MNAR analyses require a secondary model with a level-1 binary missing
 data indicator <em>M</em> as the outcome of a probit regression. The
@@ -3577,7 +3577,7 @@ pattern is a run of observed occasions followed by missing ones) or
 intermittent (missing values scattered across occasions). The
 <code>allpatterns</code> option prints every pattern rather than the
 most frequent ones.</p>
-<div id="growth-data" class="section level2">
+<div id="patterns-growth" class="section level2">
 <h2>Growth Data</h2>
 <p>The R code reshapes the stacked data with dropout so that
 <code>y0</code> through <code>y4</code> are the outcome at occasions 0
@@ -3691,7 +3691,7 @@ keyword, which codes every occasion as 1 or 0.</p>
                                  --------------------------------------------
                                  %   0.4   0.4   0.2   0.2   0.2   0.2   0.2</code></pre>
 </div>
-<div id="intensive-data" class="section level2">
+<div id="patterns-intensive" class="section level2">
 <h2>Intensive Data</h2>
 <p>The R code reshapes the stacked data with dropout so that
 <code>y0</code> through <code>y19</code> are the outcome at occasions 0
@@ -4039,7 +4039,7 @@ scripts uses the <code>(missing)</code> keyword.</p>
                                  --------------------------------------------
                                  %   0.8   0.8   0.8   0.8   0.8   0.8   0.8</code></pre>
 </div>
-<div id="coding-the-indicators" class="section level2">
+<div id="coding-indicators" class="section level2">
 <h2>Coding the Indicators</h2>
 <p>The predominant missing data pattern determines how to code the
 missingness indicator. Two commands create the indicator in each
@@ -4074,7 +4074,7 @@ both patterns (Blimp User Guide, Section 2.12).</p>
 <hr />
 </div>
 </div>
-<div id="growth-data-dropout" class="section level1">
+<div id="growth-dropout" class="section level1">
 <h1>Growth Data: Dropout</h1>
 <div id="cmar-gd" class="section level2">
 <h2>CMAR Model</h2>
@@ -9151,7 +9151,7 @@ attenuate the group difference or leave it nearly unchanged, and none
 changes its direction.</p>
 </div>
 </div>
-<div id="growth-data-intermittent" class="section level1">
+<div id="growth-intermittent" class="section level1">
 <h1>Growth Data: Intermittent</h1>
 <div id="cmar-gi" class="section level2">
 <h2>CMAR Model</h2>
@@ -14233,7 +14233,7 @@ MNAR specifications give conclusions very similar to CMAR.</p>
 <hr />
 </div>
 </div>
-<div id="intensive-data-dropout" class="section level1">
+<div id="intensive-dropout" class="section level1">
 <h1>Intensive Data: Dropout</h1>
 <div id="cmar-id" class="section level2">
 <h2>CMAR Model</h2>
@@ -21775,7 +21775,7 @@ group difference at the person mean of <em>X</em> is comparatively
 insensitive to the admissible MNAR specifications.</p>
 </div>
 </div>
-<div id="intensive-data-intermittent" class="section level1">
+<div id="intensive-intermittent" class="section level1">
 <h1>Intensive Data: Intermittent</h1>
 <div id="cmar-ii" class="section level2">
 <h2>CMAR Model</h2>
