@@ -1,0 +1,8 @@
+DATA: intensive-dropout-wide.csv;     # wide-format file created from the stacked data
+# VARIABLES: l2id y0:y19;             # names come from the header row
+MISSING: NA;                          # missing value code
+MODEL: y0:y19 ~ intercept;            # saturated sequential model (any model works)
+SEED: 90291;
+BURN: 2000;
+ITER: 2000;
+OPTIONS: allpatterns;                 # print every missing data pattern

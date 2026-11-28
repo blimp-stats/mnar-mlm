@@ -1,0 +1,27 @@
+DATA: growth-intermittent.csv;                           # raw data file
+# VARIABLES: l2id time y group;                          # names come from the header row
+MISSING: NA;                                             # missing value code
+CLUSTERID: l2id;                                         # level-2 identifier
+TIMEID: time;                                            # occasion index for lags and dropout coding
+DROPOUT: m = y (missing);                                # missingness indicator (intermittent)
+LATENT: l2id = alpha beta;                               # level-2 latent variables (random effects)
+ORDINAL: group;                                          # binary moderator for SIMPLE
+FIXED: group time;                                       # complete predictors (speeds estimation)
+MODEL:
+  level2:
+  alpha ~ intercept@g0a group@g1a;                       # random intercept equation
+  beta ~ intercept@g0b group@g1b;                        # random slope equation
+  alpha ~~ beta;                                         # random effect covariance
+  level1:
+  y ~ intercept@alpha time@beta;                         # level-1 (focal) model
+  missingness:
+  ylag = ifelse(time == 0, 0, y.lag);                    # definition variable: lag set to 0 at baseline
+  m ~ intercept group y ylag | intercept;                # missingness model
+  { t in 1:4 } : m ~ (time == [t]) (time == [t])*group;  # loop adds occasion dummy codes
+SIMPLE: time | group;                                    # simple slopes (plotted with simple_plot in rblimp)
+PARAMETERS:                                              # derived quantities (effect sizes)
+  diff = (((g0a+g1a)  + 4*(g0b+g1b)) - (g0a + 4*g0b));
+  d_diff = diff / sqrt(y.totalvar + alpha.totalvar);
+SEED: 90291;                                             # random number seed
+BURN: 25000;                                             # warm-up iterations
+ITER: 25000;                                             # analysis iterations

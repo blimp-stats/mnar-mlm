@@ -1,0 +1,33 @@
+DATA: intensive-intermittent.csv;                        # raw data file
+# VARIABLES: l2id time y x group;                        # names come from the header row
+MISSING: NA;                                             # missing value code
+CLUSTERID: l2id;                                         # level-2 identifier
+TIMEID: time;                                            # occasion index for lags and dropout coding
+DROPOUT: m = y (missing);                                # missingness indicator (intermittent)
+LATENT: l2id = alpha beta omega xmeans;                  # level-2 latent variables (random effects)
+ORDINAL: group;                                          # binary moderator for SIMPLE
+FIXED: group time;                                       # complete predictors (speeds estimation)
+MODEL:
+  level2:
+  xmeans ~ intercept;
+  alpha ~ intercept@g0a group@g1a;                       # random intercept equation
+  beta ~ intercept@g0b group@g1b;                        # random slope equation
+  omega ~ intercept@g0o;                                 # log-variance equation
+  alpha beta omega ~~ alpha beta omega;                  # random effect covariances
+  level1:
+  xcent = (x - xmeans);                                  # definition variable: centered covariate
+  x ~ intercept@xmeans;
+  y ~ intercept@alpha xcent@beta;                        # level-1 (focal) model
+  var(y) ~ intercept@omega;                              # within-person log-variance model
+  missingness:
+  ylag = y.lag;                                          # definition variable: lagged outcome
+  xlag = x.lag;                                          # definition variable: lagged covariate
+  m ~ intercept group y ylag x xlag | intercept;         # missingness model
+  { t in 1:19} : m ~ (time == [t]) (time == [t])*group;  # loop adds occasion dummy codes
+SIMPLE: xcent | group;                                   # simple slopes (plotted with simple_plot in rblimp)
+PARAMETERS:                                              # derived quantities (effect sizes)
+  diff = g1a;
+  d_diff = diff / sqrt(alpha.totalvar);
+SEED: 90291;                                             # random number seed
+BURN: 50000;                                             # warm-up iterations
+ITER: 50000;                                             # analysis iterations

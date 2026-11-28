@@ -1,0 +1,30 @@
+# R history and session files
+.Rhistory
+.Rapp.history
+.RData
+.RDataTmp
+.Ruserdata
+.Renviron
+.Rproj.user/
+
+# knitr / R Markdown build artifacts (HTML deliverables live in docs/)
+*_cache/
+*_files/
+*.utf8.md
+*.knit.md
+
+# macOS invisible files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+
+# local scratch
+test/
+
+# superseded development files
+old/

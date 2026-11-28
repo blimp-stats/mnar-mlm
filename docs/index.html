@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MNAR Models for Multilevel Analyses — Online Materials</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         max-width: 760px; margin: 3em auto; padding: 0 1em; line-height: 1.5; color: #222; }
+  h1 { font-size: 1.6em; line-height: 1.3; }
+  h2 { font-size: 1.15em; margin-top: 2em; }
+  li { margin: .4em 0; }
+  code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Missing Not at Random Models for Multilevel Analyses of Longitudinal and Intensive Longitudinal Data</h1>
+<p>Craig K. Enders, Brian T. Keller, and J.P. Laurenceau</p>
+<p>Online materials accompanying the paper. The GitHub repository is at
+<a href="https://github.com/blimp-stats/mnar-mlm">github.com/blimp-stats/mnar-mlm</a>.</p>
+
+<h2>Documents</h2>
+<ul>
+  <li><a href="MNAR-Tutorial.html">MNAR Tutorial</a> — a Blimp and rblimp tutorial that walks through every model in the paper</li>
+  <li><a href="IRT-Equivalence.html">IRT Equivalence</a> — the equivalence between dummy-coded missingness models and item response theory missingness models</li>
+  <li><a href="Baseline-Lag-Prior.html">Baseline Lag Prior</a> — the prior distribution for the lagged outcome at baseline, with an alternate specification that removes the baseline lag</li>
+  <li><a href="Blimp-Installation-Guide.html">Blimp Installation Guide</a></li>
+  <li><a href="Blimp-Scripting-Quick-Start.html">Blimp Scripting Quick Start</a></li>
+</ul>
+
+<h2>Repository contents</h2>
+<ul>
+  <li><code>data/</code> — the four example data sets (growth and intensive longitudinal; dropout and intermittent missingness)</li>
+  <li><code>rblimp/</code> — R scripts that fit every model with rblimp, plus the plotting functions used in the tutorial</li>
+  <li><code>blimp/</code> — the same models as Blimp scripts</li>
+  <li><code>docs/</code> — the documents above</li>
+</ul>
+</body>
+</html>

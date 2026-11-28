@@ -1,0 +1,29 @@
+DATA: growth-dropout.csv;                                # raw data file
+# VARIABLES: l2id time y group;                          # names come from the header row
+MISSING: NA;                                             # missing value code
+CLUSTERID: l2id;                                         # level-2 identifier
+TIMEID: time;                                            # occasion index for lags and dropout coding
+DROPOUT: m = y (monotone);                               # dropout indicator (monotone)
+LATENT: l2id = alpha beta;                               # level-2 latent variables (random effects)
+ORDINAL: group;                                          # binary moderator for SIMPLE
+FIXED: group time;                                       # complete predictors (speeds estimation)
+MODEL:
+  level2:
+  alpha ~ intercept@g0a group@g1a;                       # random intercept equation
+  beta ~ intercept@g0b group@g1b;                        # random slope equation
+  alpha ~~ beta;                                         # random effect covariance
+  level1:
+  y ~ intercept@alpha time@beta;                         # level-1 (focal) model
+  missingness:
+  d = ifelse(time < 1, 0, 1);                            # definition variable: switch dummy code
+  yw = y - (alpha + beta*time);                          # definition variable: detrended outcome
+  lagyw = y.lag - (alpha + beta*(time - 1));             # definition variable: detrended lag
+  m ~ intercept@-3 yw*d lagyw*d | intercept@0;           # missingness model
+  { t in 1:4 } : m ~ (time == [t]) (time == [t])*group;  # loop adds occasion dummy codes
+SIMPLE: time | group;                                    # simple slopes (plotted with simple_plot in rblimp)
+PARAMETERS:                                              # derived quantities (effect sizes)
+  diff = (((g0a+g1a)  + 4*(g0b+g1b)) - (g0a + 4*g0b));
+  d_diff = diff / sqrt(y.totalvar + alpha.totalvar);
+SEED: 90291;                                             # random number seed
+BURN: 150000;                                            # warm-up iterations
+ITER: 150000;                                            # analysis iterations

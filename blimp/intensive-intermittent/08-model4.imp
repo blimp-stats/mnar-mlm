@@ -1,0 +1,30 @@
+DATA: intensive-intermittent.csv;                         # raw data file
+# VARIABLES: l2id time y x group;                         # names come from the header row
+MISSING: NA;                                              # missing value code
+CLUSTERID: l2id;                                          # level-2 identifier
+TIMEID: time;                                             # occasion index for lags and dropout coding
+DROPOUT: m = y (missing);                                 # missingness indicator (intermittent)
+LATENT: l2id = alpha beta omega;                          # level-2 latent variables (random effects)
+ORDINAL: group;                                           # binary moderator for SIMPLE
+FIXED: group time;                                        # complete predictors (speeds estimation)
+CENTER: groupmean = x;                                    # latent group-mean centering of the level-1 covariate
+MODEL:
+  level2:
+  alpha ~ intercept@g0a group@g1a;                        # random intercept equation
+  beta ~ intercept@g0b group@g1b;                         # random slope equation
+  omega ~ intercept@g0o;                                  # log-variance equation
+  alpha beta omega ~~ alpha beta omega;                   # random effect covariances
+  level1:
+  y ~ intercept@alpha x@beta;                             # level-1 (focal) model
+  var(y) ~ intercept@omega;                               # within-person log-variance model
+  missingness:
+  alpha_res = alpha - (g0a + g1a*group);                  # definition variable: intercept residual
+  m ~ intercept group alpha_res omega | intercept;        # missingness model
+  { t in 1:19 } : m ~ (time == [t]) (time == [t])*group;  # loop adds occasion dummy codes
+SIMPLE: x | group;                                       # simple slopes (plotted with simple_plot in rblimp)
+PARAMETERS:                                               # derived quantities (effect sizes)
+  diff = g1a;
+  d_diff = diff / sqrt(alpha.totalvar);
+SEED: 90291;                                              # random number seed
+BURN: 25000;                                              # warm-up iterations
+ITER: 25000;                                              # analysis iterations
