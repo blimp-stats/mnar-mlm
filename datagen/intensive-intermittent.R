@@ -6,14 +6,14 @@
 # Online materials: https://blimp-stats.github.io/mnar-mlm/
 #
 # This script generates data/intensive-intermittent.csv. Running it with
-# the settings below reproduces that file exactly. Changing any setting, the seed,
-# or the order of the steps produces a different data set.
+# the settings below reproduces that file exactly (see the README for software
+# versions).
 #
 # FOCAL MODEL
 # Location-scale model for N = 125 persons and TIME = 0, 1, ..., 19. Each person
 # has a random intercept, a random slope for a time-varying covariate X, and a
-# random log residual variance (omega). The population model is the same as
-# in intensive-dropout.R. Only the missingness differs.
+# random log residual variance (omega). The complete data are the same as in
+# intensive-dropout.R. Only the missingness differs.
 #
 #   Y_ti    = alpha_i + beta_i(X_ti - Xbar_i) + e_ti     e_ti ~ N(0, exp(omega_i))
 #   alpha_i = 4.308 - 0.381(GROUP_i) + zeta_alpha_i
@@ -27,33 +27,44 @@
 #   GROUP_i ~ Bernoulli(.36)
 #
 #   X_ti = mu_Xi + w_ti, where mu_Xi ~ N(4.048, 0.582) and w_ti ~ N(0, 1.080)
-#   (ICC of X = .35). Xbar_i is the person's mean of X over the 20 occasions.
+#   (ICC of X = .35). Xbar_i is the person's mean of X over all 20 complete
+#   occasions. The released X has missing values, so centering it gives a
+#   slightly different covariate.
 #
 # The population values were adapted from a location-scale model fitted to the
 # diary data in Applied Data Modeling in Blimp (Enders & Keller).
 #
 # MISSINGNESS MODEL
 # Probit model for an intermittent missingness indicator M. Any occasion can
-# be missing, including baseline, and each occasion is drawn independently.
-# Y and X are missing together.
+# be missing, including baseline. Y and X are missing together.
 #
 #   M*_ti = lambda_t + l1(GROUP_i) + l2(zeta_alpha_i) + l3(zeta_omega_i)
-#           + l4(Y_ti - alpha_i) + l5(Y_t-1,i - alpha_i) + u_i + z_ti
+#           + l4(Yc_ti) + l5(Yc_t-1,i) + u_i + z_ti
 #
-#   The last two predictors are the current and lagged outcomes centered at
-#   the person's latent mean alpha_i. The current score Y_ti is missing whenever
-#   M_ti = 1, so l4 is the MNAR effect of the unseen score. The random effects
-#   enter as residuals (zeta), which are uncorrelated with GROUP. The random
-#   slope does not predict missingness. u_i is a person-level random intercept
-#   (overall missingness propensity), and z_ti ~ N(0, 1). At TIME = 0 the
-#   lagged term is set to 0.
+#   u_i ~ N(0, 0.538)     z_ti ~ N(0, 1)
+#   M_ti = 1 when M*_ti > 0
+#
+#   Yc_ti = Y_ti - alpha_i is the outcome centered at the person's latent mean,
+#   and Yc_t-1,i is its lag. At TIME = 0 the centered lag is 0, a score at the
+#   person's own mean. The current score is missing whenever M_ti = 1, so l4 is
+#   the MNAR effect of the unseen score. The random effects enter as residuals
+#   (zeta), which are uncorrelated with GROUP. The random slope is not a
+#   separate predictor (it enters only through Y). u_i is a person-level random
+#   intercept (overall missingness propensity). Given the complete data and
+#   u_i, the occasions are drawn separately.
 #
 # HOW THE MISSINGNESS COEFFICIENTS ARE CHOSEN
-# The script does not set l1 to l5 directly. It solves for the values that
-# give each predictor a target share of the variance of M* (the R2 targets
-# below). It then solves for each occasion intercept lambda_t so the expected
-# missingness rate at TIME = t matches its target. A single sample of 125
-# persons does not hit the targets exactly.
+# The script does not set l1 to l5 directly. Let W = 1 / (1 - R2_within) and
+# B = ICC * W / (1 - ICC). The person-level predictors jointly contribute a
+# variance of R2_between * B to M*, and u_i contributes the rest of B. The
+# occasion-level predictors jointly contribute R2_within * W, and z contributes
+# the rest of W (a variance of 1). The ICC of M* is therefore .35, and each set
+# of predictors explains half of its level's variance (pooled over occasions).
+# The individual r2 settings are relative weights within each set. A
+# predictor's own share differs from its setting when the predictors are
+# correlated. The script then solves for each occasion intercept lambda_t so
+# the expected missingness rate at TIME = t matches its target. A single sample
+# of 125 persons does not hit the targets exactly.
 #
 # OUTPUT COLUMNS
 #   l2id   person identifier
@@ -79,7 +90,6 @@ seed     <- 12345
 N        <- 125             # persons
 N_prelim <- 50000           # persons in the preliminary sample (Step 2)
 times    <- 0:19            # occasions
-times_prelim <- 0:99        # occasions in the preliminary sample
 outfile  <- 'intensive-intermittent.csv'
 
 # focal model parameters
@@ -100,66 +110,36 @@ x_mean    <- 4.048
 x_between <- 0.582
 x_within  <- 1.080
 
-# variance targets for the missingness model's latent response M*
-ICC_target <- 0.35          # share of predictor-plus-error variance that is between persons
-R2_between <- 0.50          # share of between-person variance explained by the person-level predictors
-R2_within  <- 0.50          # share of within-person variance explained by the occasion-level predictors
+# scaling inputs for the missingness model (see the header)
+ICC        <- 0.35
+R2_between <- 0.50
+R2_within  <- 0.50
 
-r2_group   <- 0.05          # GROUP (as a share of the between-person variance)
+# relative weights for the person-level predictors (sum to R2_between)
+r2_group   <- 0.05          # GROUP
 r2_zalpha  <- 0.20          # intercept residual
 r2_zomega  <- 0.25          # log-variance residual
-r2_y       <- 0.40          # centered current outcome (as a share of the within-person variance)
+
+# relative weights for the occasion-level predictors (sum to R2_within)
+r2_y       <- 0.40          # centered current outcome
 r2_ylag    <- 0.10          # centered lagged outcome
 
 # target missingness rates for TIME = 0 to 19 (blocks of four occasions)
-miss_target <- setNames(c(rep(0.10, 4), rep(0.0556, 4), rep(0.1854, 12)), as.character(0:19))
+miss_target <- setNames(c(rep(0.10, 4), rep(0.0556, 4), rep(0.1854, 12)), as.character(times))
 
 #------------------------------------------------------------------------------#
-# STEP 1: TARGET VARIANCES AND PERSON-LEVEL PREDICTOR COVARIANCES ----
+# FUNCTIONS ----
 #------------------------------------------------------------------------------#
 
-# The within-person residual of M* has variance 1. W is the total within-person
-# variance implied by R2_within, and B is the between-person variance implied
-# by the ICC. The person-level random intercept u_i carries the between-person
-# variance that the predictors do not explain.
-W <- 1 / (1 - R2_within)
-B <- ICC_target * W / (1 - ICC_target)
-var_u <- (1 - R2_between) * B
-
-# covariance matrix of the person-level predictors GROUP, zeta_alpha, and zeta_omega
-Sigma_L2 <- matrix(c(
-  p_group * (1 - p_group), 0,          0,
-  0,                       tau[1, 1],  tau[1, 3],
-  0,                       tau[1, 3],  tau[3, 3]
-), nrow = 3, byrow = TRUE)
-
-#------------------------------------------------------------------------------#
-# STEP 2: PRELIMINARY SAMPLE FOR THE OCCASION-LEVEL PREDICTOR COVARIANCES ----
-#------------------------------------------------------------------------------#
-
-# GROUP is drawn from a 2 x 2 table that also defines a second binary variable.
-# That variable is never used, but the table must stay as is so the random
-# number stream reproduces the data.
-cells <- t(matrix(c(0.64 * 0.5, 0.36 * 0.5,
-                    0.64 * 0.5, 0.36 * 0.5), ncol = 2))
-dimnames(cells) <- list(c(0, 1), c(0, 1))
-cells <- as.data.frame(as.table(cells))
-draw_group <- function(n) {
-  rows <- sample(seq_len(nrow(cells)), size = n, replace = TRUE, prob = cells$Freq)
-  as.integer(as.character(cells$Var2[rows]))
-}
-
-# simulate the complete data for n persons (used in Steps 2 and 4)
-make_data <- function(n, times) {
-  dat <- data.frame(group = draw_group(n))
+# simulate the complete data for n persons
+make_data <- function(n) {
+  dat <- data.frame(l2id = 1:n, group = rbinom(n, 1, p_group))
   u <- rmvnorm(n, c(0, 0, 0), tau)
   dat$alpha <- g0a + g1a * dat$group + u[, 1]
   dat$beta  <- g0b + g1b * dat$group + u[, 2]
   dat$omega <- g0o + u[, 3]
-  dat$l2id  <- 1:n
   long <- dat[rep(seq_len(n), each = length(times)), ]
   long$time <- rep(times, times = n)
-  long <- long[order(long$l2id, long$time), ]
   long$x <- rep(rnorm(n, x_mean, sqrt(x_between)), each = length(times)) +
     rnorm(nrow(long), 0, sqrt(x_within))
   xwithin <- long$x - ave(long$x, long$l2id, FUN = mean)
@@ -167,26 +147,45 @@ make_data <- function(n, times) {
   # outcome centered at the latent person mean, and its lag (0 at baseline)
   long$yc <- long$y - long$alpha
   long$yclag <- ave(long$yc, long$l2id, FUN = function(v) c(0, v[-length(v)]))
+  # random effect residuals (uncorrelated with GROUP)
+  long$zalpha <- long$alpha - (g0a + g1a * long$group)
+  long$zomega <- long$omega - g0o
   long
 }
 
-# The covariance matrix of the two centered outcomes has no simple closed
-# form, so it is computed from a large preliminary sample with 100 occasions.
-set.seed(seed)
-pre_long <- make_data(N_prelim, times_prelim)
-Sigma_L1 <- cov(cbind(pre_long$yc, pre_long$yclag))
+# Each coefficient starts at sqrt(weight / predictor variance). The set is then
+# rescaled so the predictors jointly contribute the target variance, allowing
+# for their covariances.
+solve_coefs <- function(target, Sigma) {
+  b <- sqrt(target / diag(Sigma))
+  b * sqrt(sum(target) / as.numeric(t(b) %*% Sigma %*% b))
+}
+
+#------------------------------------------------------------------------------#
+# STEP 1: VARIANCE TARGETS ----
+#------------------------------------------------------------------------------#
+
+W <- 1 / (1 - R2_within)
+B <- ICC * W / (1 - ICC)
+var_u <- (1 - R2_between) * B   # variance of the person-level random intercept u_i
+
+#------------------------------------------------------------------------------#
+# STEP 2: PREDICTOR COVARIANCE MATRICES FROM A PRELIMINARY SAMPLE ----
+#------------------------------------------------------------------------------#
+
+# The covariance matrices of the predictors are computed from a large
+# preliminary sample with the same design (20 occasions). The preliminary
+# sample uses its own seed so it does not share random numbers with the data
+# in Step 4.
+set.seed(seed + 1)
+pre <- make_data(N_prelim)
+Sigma_L2 <- cov(cbind(pre$group, pre$zalpha, pre$zomega))
+Sigma_L1 <- cov(cbind(pre$yc, pre$yclag))
 
 #------------------------------------------------------------------------------#
 # STEP 3: SOLVE FOR THE MISSINGNESS COEFFICIENTS ----
 #------------------------------------------------------------------------------#
 
-# Each coefficient starts at sqrt(target variance / predictor variance). The
-# set is then rescaled so the predictors jointly explain the target variance,
-# allowing for their covariances.
-solve_coefs <- function(target, Sigma) {
-  b <- sqrt(target / diag(Sigma))
-  b * sqrt(sum(target) / as.numeric(t(b) %*% Sigma %*% b))
-}
 coef_L2 <- solve_coefs(c(r2_group, r2_zalpha, r2_zomega) * B, Sigma_L2)  # l1, l2, l3
 coef_L1 <- solve_coefs(c(r2_y, r2_ylag) * W, Sigma_L1)                    # l4, l5
 
@@ -195,22 +194,18 @@ coef_L1 <- solve_coefs(c(r2_y, r2_ylag) * W, Sigma_L1)                    # l4, 
 #------------------------------------------------------------------------------#
 
 set.seed(seed)
-long <- make_data(N, times)
-
-# random effect residuals (uncorrelated with GROUP)
-long$zalpha <- long$alpha - (g0a + g1a * long$group)
-long$zomega <- long$omega - g0o
+long <- make_data(N)
 
 #------------------------------------------------------------------------------#
 # STEP 5: GENERATE MISSINGNESS ----
 #------------------------------------------------------------------------------#
 
-# M* without the occasion intercepts
+# person-level random intercept, then the part of M* other than lambda_t and z
 u_i <- rnorm(N, 0, sqrt(var_u))
-eta <- cbind(long$group, long$zalpha, long$zomega) %*% coef_L2 +
-  rep(u_i, each = length(times)) +
-  cbind(long$yc, long$yclag) %*% coef_L1 +
-  rnorm(nrow(long), 0, 1)
+eta <- as.vector(
+  cbind(long$group, long$zalpha, long$zomega) %*% coef_L2 +
+  cbind(long$yc, long$yclag) %*% coef_L1) +
+  rep(u_i, each = length(times))
 
 # solve for each occasion intercept that gives the target missingness rate
 lambda <- sapply(names(miss_target), function(t) {
@@ -219,9 +214,8 @@ lambda <- sapply(names(miss_target), function(t) {
   uniroot(f, interval = c(-10, 10), extendInt = 'yes')$root
 })
 
-# draw the missing values, one independent draw per occasion (Y and X together)
-set.seed(seed)
-long$m <- as.integer(runif(nrow(long)) < pnorm(lambda[as.character(long$time)] + eta))
+# draw M* = lambda_t + eta + z, and Y and X are missing when M* > 0
+long$m <- as.integer(lambda[as.character(long$time)] + eta + rnorm(nrow(long)) > 0)
 long$y[long$m == 1] <- NA
 long$x[long$m == 1] <- NA
 
@@ -229,10 +223,12 @@ long$x[long$m == 1] <- NA
 # STEP 6: CHECK AND SAVE ----
 #------------------------------------------------------------------------------#
 
-# achieved missingness rates versus targets
+# missingness coefficients and achieved rates versus targets
+print(round(c(l1 = coef_L2[1], l2 = coef_L2[2], l3 = coef_L2[3], l4 = coef_L1[1], l5 = coef_L1[2]), 3))
 achieved <- tapply(long$m, long$time, mean)
 print(round(rbind(target = miss_target, achieved = achieved), 3))
 
+# writes the file to the working directory (an existing file is overwritten)
 out <- long[, c('l2id', 'time', 'y', 'x', 'group')]
 out$y <- round(out$y, 9)
 out$x <- round(out$x, 9)

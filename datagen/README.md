@@ -11,27 +11,30 @@ These R scripts generate the four example data sets in `data/`. Each script repr
 
 ## Running a Script
 
-Save the script and run it in R. It writes its data file to the working directory and prints the achieved missingness rates next to their targets. If the repository's `data/` folder sits one level up (`../data`), the script also checks that its output is identical to the repository's copy.
+Run a script in R. It writes its data file to the working directory, replacing any file with the same name, and prints the missingness coefficients and the achieved missingness rates next to their targets. To have the script also confirm that its output is identical to the repository's copy, set the working directory to the `datagen/` folder of a clone of the repository, so that `../data` holds the published files.
 
 ```r
 install.packages('mvtnorm')
+setwd('path/to/mnar-mlm/datagen')
 source('growth-dropout.R')
 ```
 
+The files were generated with R 4.3.3 and mvtnorm 1.2.4, using R's default random number settings (Mersenne-Twister, Inversion, Rejection). Other versions are expected to give the same files, but exact reproduction is guaranteed only for these.
+
 ## How the Data Were Generated
 
-Each script header gives the full population model with every parameter value. In brief:
+Each script header gives the focal model and the missingness model with every parameter value. In brief:
 
-- **Focal models.** The growth data follow a linear growth model where a binary *GROUP* variable predicts the random slope. The intensive data follow a location-scale model with a random intercept, a random slope for a time-varying covariate *X*, and a random log residual variance. *GROUP* predicts the intercept and slope.
-- **Missingness models.** Missingness follows a probit model. The predictors are *GROUP*, the random effect residuals, the current and lagged outcomes, and occasion-specific intercepts. The growth scripts detrend the outcomes around each person's trajectory, and the intensive scripts center them at each person's latent mean. The current outcome is the unseen score whenever it is missing, so the mechanism is MNAR. In the dropout scripts, a switch turns these effects off on the occasions before dropout can occur. In the intensive data, *Y* and *X* are missing together.
-- **Strength of the MNAR signal.** The missingness coefficients are not set directly. The scripts solve for the values that give each predictor a target share of the latent response variance. In every script, the person-level predictors explain half of the between-person variance, and the current and lagged outcomes explain half of the within-person variance (.40 and .10).
+- **Focal models.** The growth data follow a linear growth model where a binary *GROUP* variable predicts the random slope. The intensive data follow a location-scale model with a random intercept, a random slope for a time-varying covariate *X*, and a random log residual variance. *GROUP* predicts the intercept and slope. Each pair of data sets (dropout and intermittent) shares the same complete data. Only the missingness differs.
+- **Missingness models.** Missingness follows a probit model. The latent response is the sum of occasion-specific intercepts, the predictors, and a standard normal residual, and a value is missing when the latent response exceeds 0. The predictors are *GROUP*, the random effect residuals, and the current and lagged outcomes. The growth scripts detrend the outcomes around each person's trajectory, and the intensive scripts center them at each person's latent mean. The current outcome is the unseen score whenever it is missing, so the mechanism is MNAR. The intermittent scripts add a person-level random intercept. In the dropout scripts, a switch turns the predictors off on the occasions before dropout can occur. In the intensive data, *Y* and *X* are missing together.
+- **Strength of the MNAR signal.** The missingness coefficients are not set directly. The scripts scale them so the person-level predictors and the occasion-level predictors each contribute a target variance to the latent response. In the intermittent scripts, the latent response has an intraclass correlation of .35, and each set of predictors explains half of its level's variance. The weights within each set (for example, .40 for the current outcome and .10 for its lag) are relative weights. A predictor's own share differs from its weight when the predictors are correlated.
 - **Missingness rates.** The occasion intercepts are calibrated to target rates. These are dropout hazards in the dropout scripts and per-occasion rates in the intermittent scripts. The achieved rates in a single sample differ somewhat from the targets.
 
 | Data set | Rows missing | Persons with any missing data |
 |---|---|---|
-| Growth, dropout | 29.5% | 54.4% |
-| Growth, intermittent | 14.2% | 44.8% |
-| Intensive, dropout | 18.3% | 48.8% |
-| Intensive, intermittent | 13.9% | 77.6% |
+| Growth, dropout | 28.0% | 52.6% |
+| Growth, intermittent | 14.8% | 45.6% |
+| Intensive, dropout | 22.3% | 54.4% |
+| Intensive, intermittent | 14.3% | 68.0% |
 
-The random number stream determines the data. Changing a setting, the seed, or the order of the steps produces a different data set.
+In the intensive data, *X* is centered at each person's mean over all 20 complete occasions when *Y* is generated. The released *X* has missing values, so centering it gives a slightly different covariate.
