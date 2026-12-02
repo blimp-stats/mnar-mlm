@@ -22,5 +22,5 @@ MODEL:
   m ~ intercept@-3 | intercept@0;                             # missingness model
   { t in 1:19 } : m ~ (time == [t])*d (time == [t])*group*d;  # loop adds occasion dummy codes
 SEED: 90291;                                                  # random number seed
-BURN: 50000;                                                  # warm-up iterations
-ITER: 50000;                                                  # analysis iterations
+BURN: 25000;                                                  # warm-up iterations
+ITER: 25000;                                                  # analysis iterations

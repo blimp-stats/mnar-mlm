@@ -150,8 +150,8 @@ time_dummy <- rblimp(
     m ~ intercept@-3 | intercept@0;
     { t in 1:19 } : m ~ (time == [t])*d (time == [t])*group*d;',
   seed = 90291,
-  burn = 50000,
-  iter = 50000,
+  burn = 25000,
+  iter = 25000,
   nimps = 20)   # saved imputations for probability_plot()
 
 # print output
@@ -250,8 +250,8 @@ model2 <- rblimp(
     diff = g1a; 
     d_diff = diff / sqrt(alpha.totalvar);',
   seed = 90291,
-  burn = 75000,
-  iter = 75000,
+  burn = 100000,
+  iter = 100000,
   nimps = 20)   # saved imputations for probability_plot()
 
 # print output
@@ -365,8 +365,8 @@ model5 <- rblimp(
     diff = g1a; 
     d_diff = diff / sqrt(alpha.totalvar);',
   seed = 90291,
-  burn = 200000,
-  iter = 200000,
+  burn = 175000,
+  iter = 175000,
   nimps = 20)   # saved imputations for probability_plot()
 
 # print output

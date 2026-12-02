@@ -416,8 +416,8 @@ model6 <- rblimp(
     diff = g1a; 
     d_diff = diff / sqrt(alpha.totalvar);',
   seed = 90291,
-  burn = 25000,
-  iter = 25000,
+  burn = 75000,
+  iter = 75000,
   nimps = 20)   # saved imputations for probability_plot()
 
 # print output
@@ -493,8 +493,8 @@ model8 <- rblimp(
     diff = g1a; 
     d_diff = diff / sqrt(alpha.totalvar);',
   seed = 90291,
-  burn = 100000,
-  iter = 100000,
+  burn = 75000,
+  iter = 75000,
   nimps = 20)   # saved imputations for probability_plot()
 
 # print output
@@ -534,8 +534,8 @@ model9 <- rblimp(
     diff = g1a; 
     d_diff = diff / sqrt(alpha.totalvar);',
   seed = 90291,
-  burn = 50000,
-  iter = 50000,
+  burn = 100000,
+  iter = 100000,
   nimps = 20)   # saved imputations for probability_plot()
 
 # print output

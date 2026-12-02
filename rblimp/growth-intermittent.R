@@ -431,8 +431,8 @@ model7 <- rblimp(
     diff = (((g0a+g1a)  + 4*(g0b+g1b)) - (g0a + 4*g0b)); 
     d_diff = diff / sqrt(y.totalvar + alpha.totalvar);',
   seed = 90291,
-  burn = 200000,
-  iter = 200000,
+  burn = 125000,
+  iter = 125000,
   nimps = 20)   # saved imputations for probability_plot()
 
 # print output
@@ -471,8 +471,8 @@ model8 <- rblimp(
     diff = (((g0a+g1a)  + 4*(g0b+g1b)) - (g0a + 4*g0b)); 
     d_diff = diff / sqrt(y.totalvar + alpha.totalvar);',
   seed = 90291,
-  burn = 200000,
-  iter = 200000,
+  burn = 150000,
+  iter = 150000,
   nimps = 20)   # saved imputations for probability_plot()
 
 # print output

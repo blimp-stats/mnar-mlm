@@ -23,5 +23,5 @@ PARAMETERS:                                                          # derived q
   diff = (((g0a+g1a)  + 4*(g0b+g1b)) - (g0a + 4*g0b));
   d_diff = diff / sqrt(y.totalvar + alpha.totalvar);
 SEED: 90291;                                                         # random number seed
-BURN: 125000;                                                         # warm-up iterations
-ITER: 125000;                                                         # analysis iterations
+BURN: 50000;                                                          # warm-up iterations
+ITER: 50000;                                                          # analysis iterations

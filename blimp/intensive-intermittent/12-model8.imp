@@ -27,5 +27,5 @@ PARAMETERS:                                                     # derived quanti
   diff = g1a;
   d_diff = diff / sqrt(alpha.totalvar);
 SEED: 90291;                                                    # random number seed
-BURN: 100000;                                                   # warm-up iterations
-ITER: 100000;                                                   # analysis iterations
+BURN: 75000;                                                    # warm-up iterations
+ITER: 75000;                                                    # analysis iterations

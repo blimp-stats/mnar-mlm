@@ -24,5 +24,5 @@ PARAMETERS:                                              # derived quantities (e
   diff = (((g0a+g1a)  + 4*(g0b+g1b)) - (g0a + 4*g0b));
   d_diff = diff / sqrt(y.totalvar + alpha.totalvar);
 SEED: 90291;                                             # random number seed
-BURN: 200000;                                            # warm-up iterations
-ITER: 200000;                                            # analysis iterations
+BURN: 150000;                                            # warm-up iterations
+ITER: 150000;                                            # analysis iterations
