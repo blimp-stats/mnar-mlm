@@ -1,21 +1,23 @@
-DATA: growth-dropout.csv;                                # raw data file
-# VARIABLES: l2id time y group;                          # names come from the header row
-MISSING: NA;                                             # missing value code
-CLUSTERID: l2id;                                         # level-2 identifier
-TIMEID: time;                                            # occasion index for lags and dropout coding
-DROPOUT: m = y (monotone);                               # dropout indicator (monotone)
-LATENT: l2id = alpha beta;                               # level-2 latent variables (random effects)
-ORDINAL: group;                                          # binary moderator for SIMPLE
-FIXED: time group;                                       # complete predictors (speeds estimation)
+DATA: growth-dropout.csv;                                                        # raw data file
+# VARIABLES: l2id time y group;                                                  # names come from the header row
+MISSING: NA;                                                                     # missing value code
+CLUSTERID: l2id;                                                                 # level-2 identifier
+TIMEID: time;                                                                    # occasion index for lags and dropout coding
+DROPOUT: m = y (monotone);                                                       # dropout indicator (monotone)
+LATENT: l2id = alpha beta;                                                       # level-2 latent variables (random effects)
+ORDINAL: group;                                                                  # binary moderator for SIMPLE
+FIXED: time group;                                                               # complete predictors (speeds estimation)
 MODEL:
   level2:
-  alpha ~ intercept group;                               # random intercept equation
-  beta ~ intercept group;                                # random slope equation
-  alpha ~~ beta;                                         # random effect covariance
+  alpha ~ intercept group;                                                       # random intercept equation
+  beta ~ intercept group;                                                        # random slope equation
+  alpha ~~ beta;                                                                 # random effect covariance
   level1:
-  y ~ intercept@alpha time@beta;                         # level-1 (focal) model
+  y ~ intercept@alpha time@beta;                                                 # level-1 (focal) model
   missingness:
-  m ~ intercept@-3 time@b1 time*group@b2 | intercept@0;  # missingness model
-SEED: 90291;                                             # random number seed
-BURN: 25000;                                             # warm-up iterations
-ITER: 25000;                                             # analysis iterations
+  t_d = 1;                                                                       # definition variable: first dropout occasion
+  d = ifelse(time < t_d, 0, 1);                                                  # definition variable: switch dummy code
+  m ~ intercept@-3 d d*group d*(time - t_d) d*(time - t_d)*group | intercept@0;  # missingness model
+SEED: 90291;                                                                     # random number seed
+BURN: 25000;                                                                     # warm-up iterations
+ITER: 25000;                                                                     # analysis iterations

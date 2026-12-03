@@ -86,8 +86,9 @@ time_linear <- rblimp(
     y ~ intercept@alpha x@beta;
     var(y) ~ intercept@omega;
     missingness:
-    d = ifelse(time < 7, 0, 1);
-    m ~ intercept@-3 d group*d (time - 7)*d (time - 7)*group*d | intercept@0;',
+    t_d = 7;
+    d = ifelse(time < t_d, 0, 1);
+    m ~ intercept@-3 d d*group d*(time - t_d) d*(time - t_d)*group | intercept@0;',
   seed = 90291,
   burn = 25000,
   iter = 25000,
@@ -116,8 +117,9 @@ time_quadratic <- rblimp(
     y ~ intercept@alpha x@beta;
     var(y) ~ intercept@omega;
     missingness:
-    d = ifelse(time < 7, 0, 1);
-    m ~ intercept@-3 d group*d (time - 7)*d (time - 7)^2*d (time - 7)*group*d (time - 7)^2*group*d | intercept@0;',
+    t_d = 7;
+    d = ifelse(time < t_d, 0, 1);
+    m ~ intercept@-3 d d*group d*(time - t_d) d*(time - t_d)^2 d*(time - t_d)*group d*(time - t_d)^2*group | intercept@0;',
   seed = 90291,
   burn = 25000,
   iter = 25000,
@@ -146,9 +148,10 @@ time_dummy <- rblimp(
     y ~ intercept@alpha x@beta;
     var(y) ~ intercept@omega;
     missingness:
-    d = ifelse(time < 7, 0, 1);
+    t_d = 7;
+    d = ifelse(time < t_d, 0, 1);
     m ~ intercept@-3 | intercept@0;
-    { t in 1:19 } : m ~ (time == [t])*d (time == [t])*group*d;',
+    { t in 1:19 } : m ~ d*(time == [t]) d*(time == [t])*group;',
   seed = 90291,
   burn = 25000,
   iter = 25000,
